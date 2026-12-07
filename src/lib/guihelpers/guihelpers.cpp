@@ -26,7 +26,7 @@
 
 QRect GuiHelpers::GetDefaultFormPosition(const QWidget* widget)
 {
-    return QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, widget -> size(), widget -> screen() -> availableGeometry());
+    return QStyle::alignedRect(Qt::LeftToRight, Qt::AlignCenter, widget->size(), widget->screen()->availableGeometry());
 }
 
 bool GuiHelpers::CheckGeometryValid(const QByteArray& geometry)
