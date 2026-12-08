@@ -25,7 +25,7 @@
 
 About::About(QWidget* parent) : QDialog(parent), ui(new Ui::About)
 {
-    ui -> setupUi(this);
+    ui->setupUi(this);
     initializeSettings();
     loadFormSettings();
     setFormStyle();
@@ -45,7 +45,7 @@ void About::initializeSettings()
 
 void About::loadFormSettings()
 {
-    if (settings -> GetGeometrySavingEnabled())
+    if (settings->GetGeometrySavingEnabled())
         setSavedFormPosition();
     else
         setDefaultFormPosition();
@@ -53,8 +53,8 @@ void About::loadFormSettings()
 
 void About::saveFormSettings()
 {
-    if (settings -> GetGeometrySavingEnabled())
-        settings -> SetAboutGeometry(saveGeometry());
+    if (settings->GetGeometrySavingEnabled())
+        settings->SetAboutGeometry(saveGeometry());
 }
 
 void About::setDefaultFormPosition()
@@ -64,7 +64,7 @@ void About::setDefaultFormPosition()
 
 void About::setSavedFormPosition()
 {
-    const QByteArray savedGeometry = settings -> GetAboutGeometry();
+    const QByteArray savedGeometry = settings->GetAboutGeometry();
     if (GuiHelpers::CheckGeometryValid(savedGeometry))
         restoreGeometry(savedGeometry);
     else
@@ -78,11 +78,11 @@ void About::setFormStyle()
 
 void About::setFormControls()
 {
-    ui -> AppIcon -> setPixmap(GuiHelpers::GetApplicationPixmap());
-    ui -> AppName -> setText(AppConstants::ProductName());
-    ui -> AppVersion -> setText(AppConstants::ProductVersion());
-    ui -> AppDeveloper -> setText(AppConstants::ProductCompany());
-    ui -> AppCopyright -> setText(AppConstants::ProductCopyright());
+    ui->AppIcon->setPixmap(GuiHelpers::GetApplicationPixmap());
+    ui->AppName->setText(AppConstants::ProductName());
+    ui->AppVersion->setText(AppConstants::ProductVersion());
+    ui->AppDeveloper->setText(AppConstants::ProductCompany());
+    ui->AppCopyright->setText(AppConstants::ProductCopyright());
 }
 
 void About::setFormEvents()
