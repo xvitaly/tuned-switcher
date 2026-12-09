@@ -27,84 +27,84 @@ bool SettingsManager::IsGeometrySavingSupported() const
 
 bool SettingsManager::GetGeometrySavingEnabled() const
 {
-    return !IsWayland && Settings -> value(GeometrySavingEnabledName, true).toBool();
+    return !IsWayland && Settings->value(GeometrySavingEnabledName, true).toBool();
 }
 
 void SettingsManager::SetGeometrySavingEnabled(const bool value)
 {
     if (value != GetGeometrySavingEnabled())
-        Settings -> setValue(GeometrySavingEnabledName, value);
+        Settings->setValue(GeometrySavingEnabledName, value);
 }
 
 QByteArray SettingsManager::GetWidgetGeometry() const
 {
-    return Settings -> value(WidgetGeometryName).toByteArray();
+    return Settings->value(WidgetGeometryName).toByteArray();
 }
 
 void SettingsManager::SetWidgetGeometry(const QByteArray& value)
 {
-    Settings -> setValue(WidgetGeometryName, value);
+    Settings->setValue(WidgetGeometryName, value);
 }
 
 QByteArray SettingsManager::GetSettingsGeometry() const
 {
-    return Settings -> value(SettingsGeometryName).toByteArray();
+    return Settings->value(SettingsGeometryName).toByteArray();
 }
 
 void SettingsManager::SetSettingsGeometry(const QByteArray& value)
 {
-    Settings -> setValue(SettingsGeometryName, value);
+    Settings->setValue(SettingsGeometryName, value);
 }
 
 QByteArray SettingsManager::GetAboutGeometry() const
 {
-    return Settings -> value(AboutGeometryName).toByteArray();
+    return Settings->value(AboutGeometryName).toByteArray();
 }
 
 void SettingsManager::SetAboutGeometry(const QByteArray& value)
 {
-    Settings -> setValue(AboutGeometryName, value);
+    Settings->setValue(AboutGeometryName, value);
 }
 
 bool SettingsManager::GetSoundEnabled() const
 {
-    return Settings -> value(SoundEnabledName, true).toBool();
+    return Settings->value(SoundEnabledName, true).toBool();
 }
 
 void SettingsManager::SetSoundEnabled(const bool value)
 {
     if (value != GetSoundEnabled())
-        Settings -> setValue(SoundEnabledName, value);
+        Settings->setValue(SoundEnabledName, value);
 }
 
 bool SettingsManager::IsAutorunSupported() const
 {
-    return Autorun -> IsSupported();
+    return Autorun->IsSupported();
 }
 
 bool SettingsManager::GetAutorunEnabled() const
 {
-    return Autorun -> IsEnabled() || Settings -> value(AutorunEnabledName, false).toBool();
+    return Autorun->IsEnabled() || Settings->value(AutorunEnabledName, false).toBool();
 }
 
 void SettingsManager::SetAutorunEnabled(const bool value) const
 {
     if (value == GetAutorunEnabled())
         return;
-    if (value ? Autorun -> Enable() : Autorun -> Disable())
-        Settings -> setValue(AutorunEnabledName, value);
+    if (value ? Autorun->Enable() : Autorun->Disable())
+        Settings->setValue(AutorunEnabledName, value);
 }
 
 void SettingsManager::Reset() const
 {
-    Settings -> clear();
+    Settings->clear();
 }
 
 void SettingsManager::ResetGeometry() const
 {
-    Settings -> remove(AboutGeometryName);
-    Settings -> remove(SettingsGeometryName);
-    Settings -> remove(WidgetGeometryName);
+    Settings->remove(AboutGeometryName);
+    Settings->remove(SettingsGeometryName);
+    Settings->remove(WidgetGeometryName);
 }
 
 SettingsManager::SettingsManager(QObject* parent) : QObject(parent)

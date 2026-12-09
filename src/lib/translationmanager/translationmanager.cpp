@@ -60,13 +60,13 @@ QTranslator* TranslationManager::GetAppTranslator() const
 QTranslator* TranslationManager::CreateQtTranslator()
 {
     QTranslator* Translator = new QTranslator(this);
-    return Translator -> load(QLocale(), QStringLiteral("qt"), QStringLiteral("_"), GetQtTranslationPath()) ? Translator : nullptr;
+    return Translator->load(QLocale(), QStringLiteral("qt"), QStringLiteral("_"), GetQtTranslationPath()) ? Translator : nullptr;
 }
 
 QTranslator* TranslationManager::CreateAppTranslator()
 {
     QTranslator* Translator = new QTranslator(this);
-    return Translator -> load(QLocale(), AppConstants::ProductNameInternal(), QStringLiteral("_"), GetTranslationPath()) ? Translator : nullptr;
+    return Translator->load(QLocale(), AppConstants::ProductNameInternal(), QStringLiteral("_"), GetTranslationPath()) ? Translator : nullptr;
 }
 
 bool TranslationManager::IsQtTranslatorAvailable() const

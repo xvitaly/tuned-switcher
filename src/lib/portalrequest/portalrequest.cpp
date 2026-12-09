@@ -30,7 +30,7 @@ PortalRequest::PortalRequest(QObject* parent) : QObject(parent)
 
 QString PortalRequest::CreateHandleToken() const
 {
-    return QStringLiteral("u%1").arg(QRandomGenerator::global() -> generate());
+    return QStringLiteral("u%1").arg(QRandomGenerator::global()->generate());
 }
 
 QString PortalRequest::CreateReasonString() const

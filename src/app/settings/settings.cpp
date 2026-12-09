@@ -24,7 +24,7 @@
 
 Settings::Settings(QWidget* parent) : QDialog(parent), ui(new Ui::Settings)
 {
-    ui -> setupUi(this);
+    ui->setupUi(this);
     initializeSettings();
     loadFormSettings();
     loadSettings();
@@ -44,7 +44,7 @@ void Settings::initializeSettings()
 
 void Settings::loadFormSettings()
 {
-    if (settings -> GetGeometrySavingEnabled())
+    if (settings->GetGeometrySavingEnabled())
         setSavedFormPosition();
     else
         setDefaultFormPosition();
@@ -52,34 +52,34 @@ void Settings::loadFormSettings()
 
 void Settings::loadSettings()
 {
-    ui -> SaveFormGeometry -> setChecked(settings -> GetGeometrySavingEnabled());
-    ui -> SaveFormGeometry -> setEnabled(settings -> IsGeometrySavingSupported());
-    ui -> EnableSound -> setChecked(settings -> GetSoundEnabled());
-    ui -> Autorun -> setChecked(settings -> GetAutorunEnabled());
-    ui -> Autorun -> setEnabled(settings -> IsAutorunSupported());
+    ui->SaveFormGeometry->setChecked(settings->GetGeometrySavingEnabled());
+    ui->SaveFormGeometry->setEnabled(settings->IsGeometrySavingSupported());
+    ui->EnableSound->setChecked(settings->GetSoundEnabled());
+    ui->Autorun->setChecked(settings->GetAutorunEnabled());
+    ui->Autorun->setEnabled(settings->IsAutorunSupported());
 }
 
 void Settings::saveFormSettings()
 {
-    if (settings -> GetGeometrySavingEnabled())
-        settings -> SetSettingsGeometry(saveGeometry());
+    if (settings->GetGeometrySavingEnabled())
+        settings->SetSettingsGeometry(saveGeometry());
 }
 
 void Settings::saveSettings()
 {
-    settings -> SetGeometrySavingEnabled(ui -> SaveFormGeometry -> isChecked());
-    settings -> SetSoundEnabled(ui -> EnableSound -> isChecked());
-    settings -> SetAutorunEnabled(ui -> Autorun -> isChecked());
+    settings->SetGeometrySavingEnabled(ui->SaveFormGeometry->isChecked());
+    settings->SetSoundEnabled(ui->EnableSound->isChecked());
+    settings->SetAutorunEnabled(ui->Autorun->isChecked());
 
-    if (!ui -> SaveFormGeometry -> isChecked())
-        settings -> ResetGeometry();
+    if (!ui->SaveFormGeometry->isChecked())
+        settings->ResetGeometry();
 }
 
 void Settings::resetSettings()
 {
     if (QMessageBox::question(this, windowTitle(), tr("Do you want to reset all settings to default values?"), QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes)
     {
-        settings -> Reset();
+        settings->Reset();
         reject();
     }
 }
@@ -91,7 +91,7 @@ void Settings::setDefaultFormPosition()
 
 void Settings::setSavedFormPosition()
 {
-    const QByteArray savedGeometry = settings -> GetSettingsGeometry();
+    const QByteArray savedGeometry = settings->GetSettingsGeometry();
     if (GuiHelpers::CheckGeometryValid(savedGeometry))
         restoreGeometry(savedGeometry);
     else
@@ -111,7 +111,7 @@ void Settings::setFormEvents()
 
 void Settings::keyPressEvent(QKeyEvent* event)
 {
-    if (event -> keyCombination() == QKeyCombination(Qt::ControlModifier, Qt::Key_R))
+    if (event->keyCombination() == QKeyCombination(Qt::ControlModifier, Qt::Key_R))
         resetSettings();
     QDialog::keyPressEvent(event);
 }
