@@ -1,0 +1,2 @@
+# Notes for package maintainers
+
