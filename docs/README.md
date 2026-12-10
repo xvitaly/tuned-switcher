@@ -11,3 +11,4 @@
   * [Screenshots](screenshots.md)
   * [Localization](localization.md)
   * [Packages](packages.md)
+  * [Notes for package maintainers](maintainers.md)
