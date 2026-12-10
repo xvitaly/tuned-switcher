@@ -10,3 +10,7 @@ export LDFLAGS="-Wl,-z,relro -Wl,--as-needed -Wl,-z,now"
 ```
 
 We also recommend using the `RelWithDebInfo` build configuration to include debug information, which is very useful for obtaining high-quality stack traces when reporting bugs.
+
+## Packaging recommendations
+
+Please do not disable core features without a compelling reason, as this will degrade the user experience.
