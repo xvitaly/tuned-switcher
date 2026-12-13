@@ -1,0 +1,46 @@
+#
+# SPDX-FileCopyrightText: 2021-2026 EasyCoding Team and contributors
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+
+version = 1
+SPDX-PackageName = "tuned-switcher"
+SPDX-PackageSupplier = "EasyCoding Team"
+SPDX-PackageDownloadLocation = "https://github.com/xvitaly/tuned-switcher"
+
+[[annotations]]
+path = ".github/**.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 EasyCoding Team and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "assets/desktop/**.in"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 EasyCoding Team and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "assets/icons/icon**.**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2015 Google Inc."
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "assets/manpage/**.in"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 EasyCoding Team and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "docs/**.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 EasyCoding Team and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = "README.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2021-2026 EasyCoding Team and contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
