@@ -14,3 +14,9 @@ We also recommend using the `RelWithDebInfo` build configuration to include debu
 ## Packaging recommendations
 
 Please do not disable core features without a compelling reason, as this will degrade the user experience.
+
+## Link-time optimizations
+
+This project supports link-time optimizations, which can be enabled by setting the `-DLINK_ENABLE_OPTIMIZATIONS:BOOL=ON` configuration option.
+
+Please note that Qt has known issues when using certain C++ compilers with link-time optimizations (LTO) enabled. If the program crashes upon startup within the `main()` function, try using a different compiler or disable LTO entirely.
